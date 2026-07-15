@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreePath - 車いすの方向け求人サイト</title>
+    <style>
+        /* CSSリセットと基本設定 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif; 
+            background-color: #f5f5f5; 
+            color: #333; 
+            line-height: 1.6; 
+        }
+        a { text-decoration: none; color: inherit; }
+        
+        /* ヘッダー（提供されたLPの色合いを参考に設定） */
+        header { 
+            background-color: #0f5c53; 
+            color: white; 
+            padding: 15px 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+        }
+        .logo { font-size: 24px; font-weight: bold; }
+        .logo span { color: #ff9f1c; }
+        .header-nav { display: flex; gap: 20px; align-items: center; }
+        .header-nav a { font-size: 14px; font-weight: bold; transition: opacity 0.2s; }
+        .header-nav a:hover { opacity: 0.8; }
+        .header-btn { 
+            background-color: #ff9f1c; 
+            color: white; 
+            padding: 8px 20px; 
+            border-radius: 4px; 
+        }
+        
+        /* ヒーロー＆検索エリア（タウンワーク風の使いやすいUI） */
+        .hero { 
+            background-color: #fff; 
+            padding: 40px 5%; 
+            text-align: center; 
+            border-bottom: 2px solid #0f5c53; 
+        }
+        .hero h1 { font-size: 28px; color: #0f5c53; margin-bottom: 10px; }
+        .hero p { font-size: 16px; margin-bottom: 30px; color: #666; font-weight: bold; }
+        
+        .search-container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            background-color: #ffe8b3; 
+            padding: 25px; 
+            border-radius: 8px; 
+            border: 2px solid #ffcc00; 
+        }
+        .search-title { font-size: 18px; font-weight: bold; margin-bottom: 20px; color: #333; }
+        .search-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+            gap: 15px; 
+        }
+        .search-btn { 
+            background-color: #fff; 
+            border: 2px solid #ddd; 
+            padding: 15px; 
+            border-radius: 8px; 
+            font-size: 15px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            transition: all 0.2s; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
+            color: #333;
+        }
+        .search-btn:hover { 
+            background-color: #fff8e1; 
+            border-color: #ff9f1c; 
+            color: #d32f2f;
+            transform: translateY(-2px);
+        }
+        
+        /* メインコンテンツ */
+        main { padding: 40px 5%; max-width: 1000px; margin: 0 auto; }
+        .section-title { 
+            font-size: 22px; 
+            border-left: 5px solid #0f5c53; 
+            padding-left: 12px; 
+            margin-bottom: 25px; 
+        }
+        
+        /* 特集バナー（ながらバイト） */
+        .feature-banner { 
+            background: linear-gradient(135deg, #0f5c53, #1a8b7e); 
+            color: white; 
+            padding: 25px; 
+            border-radius: 8px; 
+            margin-bottom: 40px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            flex-wrap: wrap; 
+            gap: 15px; 
+            box-shadow: 0 4px 10px rgba(15, 92, 83, 0.2);
+        }
+        .feature-banner-text h3 { font-size: 20px; color: #ff9f1c; margin-bottom: 8px; }
+        .feature-banner-text p { font-size: 15px; }
+        .feature-banner-btn { 
+            background-color: white; 
+            color: #0f5c53; 
+            padding: 12px 24px; 
+            border-radius: 30px; 
+            font-weight: bold; 
+            transition: 0.2s;
+        }
+        .feature-banner-btn:hover { background-color: #eee; }
+        
+        /* 求人リスト（タウンワーク風カード） */
+        .job-list { display: flex; flex-direction: column; gap: 25px; }
+        .job-card { 
+            background-color: #fff; 
+            border: 1px solid #e0e0e0; 
+            border-radius: 8px; 
+            overflow: hidden; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05); 
+        }
+        .job-header { 
+            background-color: #fffaf0; 
+            padding: 15px 20px; 
+            border-bottom: 1px solid #f0e6d2; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .job-title { font-size: 18px; font-weight: bold; color: #d32f2f; }
+        .job-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+        .tag { 
+            background-color: #e0f2f1; 
+            color: #00695c; 
+            font-size: 12px; 
+            font-weight: bold;
+            padding: 4px 10px; 
+            border-radius: 20px; 
+        }
+        .tag.nagara { background-color: #ffecd2; color: #e65100; }
+        
+        .job-body { padding: 20px; display: flex; gap: 20px; }
+        .job-image { 
+            width: 180px; 
+            height: 130px; 
+            background-color: #f5f5f5; 
+            border: 1px solid #ddd;
+            border-radius: 4px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: #888; 
+            font-size: 14px; 
+            flex-shrink: 0; 
+        }
+        .job-details { flex-grow: 1; }
+        .job-details table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .job-details th { 
+            width: 90px; 
+            text-align: left; 
+            padding: 10px 0; 
+            color: #555; 
+            vertical-align: top; 
+            font-weight: bold;
+        }
+        .job-details td { padding: 10px 0; border-bottom: 1px dashed #eee; }
+        
+        .job-footer { 
+            padding: 15px 20px; 
+            background-color: #fafafa; 
+            border-top: 1px solid #eee; 
+            text-align: right; 
+        }
+        .apply-btn { 
+            background-color: #ff5722; 
+            color: white; 
+            padding: 12px 35px; 
+            border-radius: 4px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            display: inline-block; 
+            transition: 0.2s; 
+            box-shadow: 0 3px 6px rgba(255, 87, 34, 0.3);
+        }
+        .apply-btn:hover { background-color: #e64a19; transform: translateY(-1px); }
+
+        /* スマートフォン向けレスポンシブ対応 */
+        @media (max-width: 768px) {
+            .header-nav { display: none; } /* スマホではメニューを非表示（ハンバーガー推奨） */
+            .job-body { flex-direction: column; }
+            .job-image { width: 100%; height: 180px; }
+            .search-grid { grid-template-columns: 1fr 1fr; }
+            .hero h1 { font-size: 24px; }
+        }
+        @media (max-width: 480px) {
+            .search-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Free<span>Path</span></div>
+        <div class="header-nav">
+            <a href="#">お仕事を探す</a>
+            <a href="#">「ながらバイト」とは</a>
+            <a href="#">企業の方へ</a>
+            <a href="#" class="header-btn">ログイン</a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>車いすだから、できる仕事がある。</h1>
+        <p>あなたの視点と体験が活きる、ピッタリのアルバイトを見つけよう</p>
+        
+        <div class="search-container">
+            <div class="search-title">希望の条件からアルバイトを探す</div>
+            <div class="search-grid">
+                <button class="search-btn">📍 エリアから探す</button>
+                <button class="search-btn">💼 職種から探す</button>
+                <button class="search-btn">♿ バリアフリー環境</button>
+                <button class="search-btn">🏠 完全在宅・リモート</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- なからバイト特設バナー -->
+        <div class="feature-banner">
+            <div class="feature-banner-text">
+                <h3>✨ 新しい働き方「ながらバイト」</h3>
+                <p>職場へ移動しながらバリアフリー点検をして、追加報酬をゲットしよう！</p>
+            </div>
+            <a href="#" class="feature-banner-btn">詳細を見る</a>
+        </div>
+
+        <h2 class="section-title">おすすめの求人情報</h2>
+        <div class="job-list">
+            
+            <!-- 求人カード 1: 事務仕事 -->
+            <div class="job-card">
+                <div class="job-header">
+                    <div class="job-title">IT企業の一般事務・データ入力スタッフ</div>
+                    <div class="job-tags">
+                        <span class="tag">事務仕事</span>
+                        <span class="tag">完全バリアフリー</span>
+                        <span class="tag nagara">ながらバイト対象</span>
+                    </div>
+                </div>
+                <div class="job-body">
+                    <div class="job-image">オフィス風景の画像</div>
+                    <div class="job-details">
+                        <table>
+                            <tr>
+                                <th>給与</th>
+                                <td>時給 1,200円〜 ＋ ながらバイト手当</td>
+                            </tr>
+                            <tr>
+                                <th>勤務地</th>
+                                <td>東京都渋谷区（渋谷駅直結ビル）</td>
+                            </tr>
+                            <tr>
+                                <th>仕事内容</th>
+                                <td>PCでのデータ入力、資料作成などの事務作業。オフィスは完全バリアフリー設計で、車いす用のトイレや広めの休憩スペースも完備しています。</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="job-footer">
+                    <a href="#" class="apply-btn">詳細を見て応募する</a>
+                </div>
+            </div>
+
+            <!-- 求人カード 2: 教師 -->
+            <div class="job-card">
+                <div class="job-header">
+                    <div class="job-title">オンライン家庭教師・学習サポート</div>
+                    <div class="job-tags">
+                        <span class="tag">教師</span>
+                        <span class="tag">完全在宅</span>
+                        <span class="tag">未経験OK</span>
+                    </div>
+                </div>
+                <div class="job-body">
+                    <div class="job-image">オンライン授業の画像</div>
+                    <div class="job-details">
+                        <table>
+                            <tr>
+                                <th>給与</th>
+                                <td>1コマ(90分) 2,500円〜</td>
+                            </tr>
+                            <tr>
+                                <th>勤務地</th>
+                                <td>完全在宅（全国どこからでも勤務可能）</td>
+                            </tr>
+                            <tr>
+                                <th>仕事内容</th>
+                                <td>小中学生向けのオンライン学習指導。ご自宅から自分のペースで働けます。車いすの方でも通勤の負担なく、教える経験や知識を活かせるお仕事です。</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="job-footer">
+                    <a href="#" class="apply-btn">詳細を見て応募する</a>
+                </div>
+            </div>
+
+            <!-- 求人カード 3: プログラミング -->
+            <div class="job-card">
+                <div class="job-header">
+                    <div class="job-title">Webサービス開発（プログラミング）アシスタント</div>
+                    <div class="job-tags">
+                        <span class="tag">プログラミング</span>
+                        <span class="tag">リモート相談可</span>
+                        <span class="tag nagara">ながらバイト対象</span>
+                    </div>
+                </div>
+                <div class="job-body">
+                    <div class="job-image">PC作業の画像</div>
+                    <div class="job-details">
+                        <table>
+                            <tr>
+                                <th>給与</th>
+                                <td>時給 1,500円〜</td>
+                            </tr>
+                            <tr>
+                                <th>勤務地</th>
+                                <td>千葉県松戸市 または リモートワーク</td>
+                            </tr>
+                            <tr>
+                                <th>仕事内容</th>
+                                <td>自社サービスのプログラミング補助、テスト業務。週2日は出社、残りは在宅など柔軟な働き方が可能です。通勤時の経路点検で追加報酬も発生します。</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="job-footer">
+                    <a href="#" class="apply-btn">詳細を見て応募する</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>
